@@ -1,0 +1,61 @@
+# Phishing Email Analyzer
+
+A simple Python tool that parses .eml files and performs automated phishing analysis — header inspection, URL extraction, and risk scoring.
+
+## What It Does
+
+- Extracts key headers: From, Subject, Authentication-Results
+- Parses SPF, DKIM, and DMARC results
+- Extracts all URLs from the email body (handles both defanged hxxps:// and normal https:// formats)
+- Assigns a risk score based on suspicious indicators
+- Outputs a verdict: LOW RISK, SUSPICIOUS, or LIKELY PHISHING
+
+## How to Run
+
+    python3 phishing_analyzer.py phishing.eml
+
+## Sample Analysis
+
+**Sample:** phishing.eml
+
+**Headers:**
+- From: "DBS/POSB." <noreply@substackss.firebaseapp.com>
+- Subject: Account Notice: Digital Token Update Needed
+- SPF: pass
+- DKIM: pass
+- DMARC: permerror
+
+**URLs found:**
+- hxxps://www[.]dbs[.]com[.]sg/.../brand-left[.]png — real DBS logo image
+- hxxps://email[.]notify[.]thinkific[.]com/... — click-through URL to Thinkific
+- hxxps://bing[.]com — unsubscribe link
+
+**Output:**
+
+    Risk Score: 65
+    Verdict: LIKELY PHISHING
+    Reasons:
+      - DMARC permerror - could not be evaluated (+30)
+      - Sender is Firebase hosting, not a bank domain (+20)
+      - Click-through URL goes to Thinkific (+15)
+
+## Findings
+
+1. **Display name spoofing** — claims to be DBS/POSB but actual sender is a Firebase domain
+2. **SPF/DKIM pass is misleading** — they authenticated Firebase, not DBS bank
+3. **DMARC permerror** — DMARC could not be evaluated at all
+4. **Click-through URL** goes to Thinkific, a legitimate platform unrelated to the bank
+5. **No malicious verdict on URL** — because attackers use legitimate domains to evade detection
+
+## Verdict
+
+**LIKELY PHISHING.** Display name spoofing + DMARC failure + unrelated click-through domain. SPF and DKIM passed for the sending infrastructure, not for the claimed sender domain.
+
+## Requirements
+
+- Python 3.x
+- No external dependencies (uses email and re from the standard library)
+
+## Safety Note
+
+Never click links from suspicious emails directly. Use urlscan.io or similar sandboxed tools to inspect URLs safely. This tool extracts URLs as text only,it does not visit them.

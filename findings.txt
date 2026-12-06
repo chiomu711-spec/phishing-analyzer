@@ -1,0 +1,37 @@
+=== PHISHING EMAIL ANALYSIS ===
+
+Sample file: [your-filename].eml
+
+--- HEADER ANALYSIS ---
+From display name: DBS/POSB.
+Actual From address: noreply@substackss.firebaseapp.com
+Subject: Account Notice: Digital Token Update Needed
+SPF: pass
+DKIM: pass
+DMARC: permerror
+
+--- URL ANALYSIS ---
+URL 1: hxxps://www.dbs.com.sg/.../brand-left.png
+  - Real DBS logo image, copied to make email look official
+  - Not malicious
+
+URL 2: hxxps://email.notify.thinkific.com
+  - Click-through URL, unrelated to DBS
+  - urlscan result: no malicious verdict (legitimate domain abused)
+  - Suspicious: claims to be bank but links to course platform
+
+URL 3: hxxps://bing.com
+  - Unsubscribe link, standard footer
+  - Not malicious
+
+--- FINDINGS ---
+1. Display name spoofing: claims to be DBS/POSB but actual sender is a Firebase domain
+2. SPF and DKIM passed for Firebase infrastructure, NOT for DBS bank
+3. DMARC permerror: DMARC could not be evaluated at all
+4. Click-through URL goes to Thinkific, a legitimate platform unrelated to the bank
+5. No malicious verdict on URL because attackers use legitimate domains to evade detection
+
+--- VERDICT ---
+LIKELY PHISHING
+Display name spoofing + DMARC failure + unrelated click-through domain
+
