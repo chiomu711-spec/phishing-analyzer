@@ -38,7 +38,18 @@ A simple Python tool that parses .eml files and performs automated phishing anal
       - DMARC permerror - could not be evaluated (+30)
       - Sender is Firebase hosting, not a bank domain (+20)
       - Click-through URL goes to Thinkific (+15)
+### Second Sample: Legitimate Bulk Email
 
+**Sample:** `sample2.eml`
+
+A legitimate newsletter sent through SendGrid.
+The Return-Path check correctly flagged a subdomain mismatch (+20), but DMARC passed and the verdict remained LOW RISK. 
+This demonstrates the tool distinguishes between real phishing and legitimate bulk email.
+### Return-Path Check: Limitation on First Sample
+
+The `phishing.eml` sample does not contain a `Return-Path` header, so the Return-Path check could not be evaluated on that file. This is because the sample was sourced from the `message-corpus` repository, which strips routing headers (`Received`, `Return-Path`, etc.) to protect contributor privacy.
+
+This limitation is documented here for transparency: the check is functional (as demonstrated on `sample2.eml`), but it requires a complete email with routing headers intact.
 ## Findings
 
 1. **Display name spoofing** — claims to be DBS/POSB but actual sender is a Firebase domain
