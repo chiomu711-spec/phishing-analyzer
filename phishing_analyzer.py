@@ -3,6 +3,10 @@ from email.policy import default
 import re
 import sys
 
+def get_domain(address):
+    match = re.search(r'@([\w.-]+)', address)
+    return match.group(1).lower() if match else ''
+
 def load_email(path):
     with open(path, 'rb') as f:
         return email.message_from_binary_file(f, policy=default)
@@ -22,7 +26,7 @@ def extract_urls(msg):
     urls = re.findall(r'hxxps?://[^\s<>"\']+|https?://[^\s<>"\']+', all_text)
     return sorted(set(urls))
 
-def score(auth, from_addr, urls):
+def score(msg, auth, from_addr, urls):
     points = 0
     reasons = []
     auth_lower = auth.lower()
@@ -46,6 +50,12 @@ def score(auth, from_addr, urls):
         if 'thinkific' in u:
             points += 15
             reasons.append("Click-through URL goes to Thinkific (+15)")
+    return_path = get_header(msg, 'Return-Path')
+    from_domain = get_domain(from_addr)
+    return_domain = get_domain(return_path)
+    if from_domain and return_domain and from_domain != return_domain:
+        points += 20
+        reasons.append(f"Return-Path domain differs from From domain (+20)")
 
     if points >= 55:
         verdict = "LIKELY PHISHING"
@@ -76,8 +86,8 @@ if __name__ == "__main__":
     for u in urls:
         print(f"  - {u}")
 
-    print("-" * 55)
-    points, verdict, reasons = score(
+        points, verdict, reasons = score(
+        msg,
         get_header(msg, 'Authentication-Results'),
         get_header(msg, 'From'),
         urls

@@ -1,0 +1,432 @@
+Delivered-To: chiomu711@gmail.com
+Received: by 2002:a05:6918:cc4b:b0:298:ee40:e7b6 with SMTP id qc11csp2982339ysb;
+        Mon, 2 Dec 2024 10:40:42 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IE/+wQn/z/3PRMV4XA+KV8BGn6mtA2YqXjEN8J1/qynEm7LfeS+KOtl9g96KAl5QLYk8BR0
+X-Received: by 2002:a17:902:d4c6:b0:215:5d8c:7e57 with SMTP id d9443c01a7336-2155d8c82dcmr57701695ad.1.1733164842507;
+        Mon, 02 Dec 2024 10:40:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1733164842; cv=none;
+        d=google.com; s=arc-20240605;
+        b=dkqMi8WAR/d7dqPOsrAGGYiHqVmHl39bTvwPWlyGJsD96brQRBeKH374Pth2jdrA2P
+         aMJVs+/SQe9DZYlVscqRJF5O2QqANsZxXkJJqHcxwV824ZEyGxvW6qU/dUcMq2Wf/Eq/
+         3KEbAcZaJfqyE11Sqgb5utk6S5XKE5bR91PxYE9rcmWynd7SPNXyLAkm/umSnwM21Dyc
+         ohQbfWt1Kvn3+OgMcwGDJUAPyk8tWTgSTdgGiPKs8c4tdCQWXvGFStehPy8nmPAFT1Tx
+         ag5cOjyN3tM2WRkoZh/Hu1yGZT7+i2cRfvzHwJh3kXYAZQGhdba1JpXdK8nfOQbyMNIs
+         6L9g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:feedback-id:list-unsubscribe-post:list-unsubscribe:reply-to
+         :subject:message-id:mime-version:from:date:content-transfer-encoding
+         :dkim-signature:dkim-signature;
+        bh=M8M+aPwWZwF9J+qtzMPUu1E04v3vHijYuSnWMAXg3FI=;
+        fh=XtWj8+/vUJiQNuMWja/RuTq7pZ+czjY1+THakNJ+wS0=;
+        b=ao84KTVwhdBIpBcnHWuc6wfC3z72T+RfM0rFHDSNO5U0FcGKEKgQvdhg/x8xVlmK37
+         cmj0De3tdpmBf8+FDeFDufzNvR/PsBlhZcuAyfWC0kmUYcYScT139ZETB0+d6o1Ocv3J
+         x38pHSA9pwfP1dVE8G0pc0P6nvRjo6N+mnmhSa2AMTq0FiMES3qe/J+UP3WQK27iSmQ2
+         xLvxosrHCYYUcboYwUj7laIjAZGGXyDDLSTGYYhPliVEpZ86eghYptMSC7I+DOm4ge4v
+         WHj4XqrCUP7O45EWTDPDTHglVCyckMT5Xi5eo/F4rBW+3/CU8DzbO2UAPIqO7lr+8aYP
+         LINA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@secludedthoughts.com header.s=fde header.b=NOGiKMUn;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=z1SjPBJY;
+       spf=pass (google.com: domain of bounces+46035812-8440-chiomu711=gmail.com@fdesp.secludedthoughts.com designates 149.72.82.165 as permitted sender) smtp.mailfrom="bounces+46035812-8440-chiomu711=gmail.com@fdesp.secludedthoughts.com";
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=secludedthoughts.com
+Return-Path: <bounces+46035812-8440-chiomu711=gmail.com@fdesp.secludedthoughts.com>
+Received: from o2.sg.m.flodesk.com (o2.sg.m.flodesk.com. [149.72.82.165])
+        by mx.google.com with ESMTPS id d9443c01a7336-2153a624475si99363035ad.543.2024.12.02.10.40.41
+        for <chiomu711@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 02 Dec 2024 10:40:42 -0800 (PST)
+Received-SPF: pass (google.com: domain of bounces+46035812-8440-chiomu711=gmail.com@fdesp.secludedthoughts.com designates 149.72.82.165 as permitted sender) client-ip=149.72.82.165;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@secludedthoughts.com header.s=fde header.b=NOGiKMUn;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=z1SjPBJY;
+       spf=pass (google.com: domain of bounces+46035812-8440-chiomu711=gmail.com@fdesp.secludedthoughts.com designates 149.72.82.165 as permitted sender) smtp.mailfrom="bounces+46035812-8440-chiomu711=gmail.com@fdesp.secludedthoughts.com";
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=secludedthoughts.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secludedthoughts.com;
+	h=content-transfer-encoding:content-type:from:mime-version:subject:
+	reply-to:list-unsubscribe:list-unsubscribe-post:x-feedback-id:to:cc:
+	content-type:from:subject:to;
+	s=fde; bh=M8M+aPwWZwF9J+qtzMPUu1E04v3vHijYuSnWMAXg3FI=;
+	b=NOGiKMUnyPJtNDZiMA0JzKOvs1oYZtGLmNGKMBSoYavXu72v4M50mV3mseAud88D1LlG
+	mve/f+GWBX46QfYbOwoShBPjz6KhApPCZC9Ui1UeoT6sdLZF4QqzDQKfrnlK76YimYah3h
+	UzDOtti9Ed8cPHYXHiC9fPX5qThmbfmsE=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.info;
+	h=content-transfer-encoding:content-type:from:mime-version:subject:
+	reply-to:list-unsubscribe:list-unsubscribe-post:x-feedback-id:to:cc:
+	content-type:from:subject:to;
+	s=smtpapi; bh=M8M+aPwWZwF9J+qtzMPUu1E04v3vHijYuSnWMAXg3FI=;
+	b=z1SjPBJYh+Z7eNgSHNv4Tfy4UDmJzpn/cQ7riPVxdjFHbiA81xAr30SpeeJ8m4Ozy53q
+	8D0PkCGd9WtLKF1VFeGmspfvmdWRk1mRhs8WitM9q7fSIj+qwN1tofM7ald+9yS/6vabPL
+	0DuS5fmM7guSBsExVtu7IkP1cTHtL7LOo=
+Received: by recvd-5f54b5d587-gdghq with SMTP id recvd-5f54b5d587-gdghq-1-674DFF28-18
+	2024-12-02 18:40:40.700694999 +0000 UTC m=+1545471.331343937
+Received: from NDYwMzU4MTI (unknown)
+	by geopod-ismtpd-26 (SG) with HTTP
+	id rg_xtPyJTTqlV4XnXWONYw
+	Mon, 02 Dec 2024 18:40:40.651 +0000 (UTC)
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+Date: Mon, 02 Dec 2024 18:40:40 +0000 (UTC)
+From: "Sensi (Secluded Thoughts)" <hello@secludedthoughts.com>
+Mime-Version: 1.0
+Message-ID: <rg_xtPyJTTqlV4XnXWONYw@geopod-ismtpd-26>
+Subject: I have a surprise for you! =?UTF-8?B?8J+RgA==?=
+Reply-To: "Sensi (Secluded Thoughts)" <hello@secludedthoughts.com>
+List-Unsubscribe: 
+ =?us-ascii?Q?=3Chttps=3A=2F=2Fform=2Eflodesk=2Ecom=2Fpreferences=2FRzhMaVFJNWpTR2RURmwyLkhR?=
+ =?us-ascii?Q?U2xTSjI2TXY4SlhBNldBVFpyTEcmZ1NKaVVDYz0?=
+ =?us-ascii?Q?2SiYuaVJLJmVJWnk4dWUmNXdYUWtSQjBhTkkzUE?=
+ =?us-ascii?Q?E4NFVGUS1wR1JZOExHNkxHaTgzeA=2Foc-unsubsc?=
+ =?us-ascii?Q?ribe=3E?=
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+Feedback-ID: fdesp-ql2rbv
+X-Feedback-ID: 46035812:SG
+X-SG-EID: 
+ =?us-ascii?Q?u001=2EvvpmzcKtWC9Jo1qvmnZr7KnONBqjke77SaWint3rRdSSoTiUr+rIbdmWa?=
+ =?us-ascii?Q?oW+vWxD7QHaWUQo0I8lyfdcYNS1OYsRolDL=2FqpP?=
+ =?us-ascii?Q?zZkWx8XoHxLb1jJCgRRxqyOg4Mi9WCKrUBXQmDi?=
+ =?us-ascii?Q?dmPPp4OR9S42Ph2O4rztpMMieMFJJmAFPP+=2FGsi?=
+ =?us-ascii?Q?PQS+mWRja5q3ppegSYquphXQEwJ53xmpmTKgeJn?=
+ =?us-ascii?Q?2Nc6Uee+YI8qWBjR23TcKwD+0oe1YHYostVMaVR?=
+ =?us-ascii?Q?yVNegJ7ZT3GMIlmFtmmpls99cg=3D=3D?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3BpTL9BgbK5wfSJMJGMsmprCP2hMuZSnyB9tfr?=
+ =?us-ascii?Q?2qtGFkiVKG=2FJKQdHczfUdKl60XdHd+9Pt8XGCk5?=
+ =?us-ascii?Q?ckzzmzB5opNaWbOQYR7S4p1ASwK=2FRhtiYAXozPZ?=
+ =?us-ascii?Q?HOdL4ggQPQaKHicEiybHdMQjV=2FTJHC74hmDjTm4?=
+ =?us-ascii?Q?O0GqvvfooAHa1etbm5Ii0=2FVoApmYNm7=2FiODad7X?=
+ =?us-ascii?Q?iC4UzaKA14krNXiVMARJn+qGdKTShlzIe55re4e?=
+ =?us-ascii?Q?S+TUeM5NDQDwGqJ4Godv0j2xydmJax2xoHTDW9y?=
+ =?us-ascii?Q?ICjDeffvb94POTPrucqkofaGF9Q5ZvmSC7lY9Y0?=
+ =?us-ascii?Q?MGkOf7yytZYdAFtEmoSmMqqq1MnHIGSwKvQBKJA?=
+ =?us-ascii?Q?v7W32OJOBQIe=2Fb=2F?=
+To: chiomu711@gmail.com
+X-Entity-ID: u001.l+0binrZeDx7vSepcIJL0w==
+
+<!DOCTYPE html><html xmlns=3D"http://www.w3.org/1999/xhtml" xmlns:v=3D"urn:=
+schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-microsoft-com:office:offi=
+ce" lang=3D"en"><head><title>I have a surprise for you! =F0=9F=91=80</title=
+>
+ =20
+  <!--[if !mso]><!-->
+  <meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge"/>
+  <!--<![endif]-->
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8"/>
+<meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D1.=
+0"/>
+<style type=3D"text/css">
+  #outlook a { padding: 0; }
+  .ReadMsgBody { width: 100%; }
+  .ExternalClass { width: 100%; }
+  .ExternalClass * { line-height:100%; }
+  body { margin: 0; padding: 0; -webkit-text-size-adjust: 100%; -ms-text-si=
+ze-adjust: 100%; }
+  table, td { border-collapse:collapse; mso-table-lspace: 0pt; mso-table-rs=
+pace: 0pt; }
+  img { border: 0; height: auto; line-height: 100%; outline: none; text-dec=
+oration: none; -ms-interpolation-mode: bicubic; }
+  p { display: block; margin: 13px 0; }
+</style>
+<!--[if !mso]><!-->
+<style type=3D"text/css">
+  @media only screen and (max-width:480px) {
+    @-ms-viewport { width:320px; }
+    @viewport { width:320px; }
+  }
+</style>
+<!--<![endif]-->
+<!--[if mso]>
+<xml>
+  <o:OfficeDocumentSettings>
+    <o:AllowPNG/>
+    <o:PixelsPerInch>96</o:PixelsPerInch>
+  </o:OfficeDocumentSettings>
+</xml>
+<![endif]-->
+<!--[if lte mso 11]>
+<style type=3D"text/css">
+  .outlook-group-fix {
+    width:100% !important;
+  }
+</style>
+<![endif]-->
+<style type=3D"text/css">
+          *,
+          *::before,
+          *::after {
+            box-sizing: border-box;
+          }
+          body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+          }
+          p,
+          .mj-page p{
+            margin: 0;
+            margin-block-start: 0;
+            margin-block-end: 0;
+            margin-inline-start: 0;
+            margin-inline-end: 0;
+          }
+          .mj-page a{
+            color: #008bd2;
+            text-decoration: none;
+          }
+          .is-underlined a{
+            text-decoration: underline;
+            text-underline-position: under;
+            text-underline-offset: calc(2px - 0.1em);
+          }
+          .mj-page a:hover{
+            color: #008bd2;
+          }
+          @media only screen and (max-width: 479px) {
+            .footer-center{
+              border: none !important;
+            }
+          }
+        </style><style type=3D"text/css">
+      @media only screen and (min-width:480px) {
+        .mj-column-per-100 { width:100%!important; }
+      }
+    </style>
+<style type=3D"text/css">
+    .mj-column-padding--top-0 {padding-top: 0px;}
+.mj-column-padding--bottom-0 {padding-bottom: 0px;}
+.mj-column-padding--left-0 {padding-left: 0px;}
+.mj-column-padding--right-0 {padding-right: 0px;}
+  </style>
+</head>
+<body style=3D"background: rgb(255, 255, 255);"><span class=3D"preheader" s=
+tyle=3D"color: transparent; display: none; height: 0; max-height: 0; max-wi=
+dth: 0; opacity: 0; overflow: hidden; mso-hide: all; visibility: hidden; wi=
+dth: 0;">=C2=A0=C2=A0=C2=A0=C2=A0Hey Chioma!=C2=A0I didn&#39;t want to leav=
+e you hanging over Black Friday/Cyber Monday so for a limited time only I c=
+reated a special offer for the journals!=C2=A0Get the journals for a steep =
+discount here!=C2=A0Don&#39;t miss out on this opportunity to save!=C2=A0I =
+</span>
+ =20
+  <div class=3D"mj-page" style=3D"background-color:#ffffff;padding:0px 0 0p=
+x 0"><div class=3D"mj-container" style=3D"max-width:600px;margin-left:auto;=
+margin-right:auto"><!--[if mso | IE]>
+      <table role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" width=3D"600" align=3D"center" style=3D"width:600px;">
+        <tr>
+          <td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:e=
+xactly;">
+      <![endif]--><div style=3D"margin:0px auto;max-width:600px;background:=
+#ffffff;color:#333333"><table role=3D"presentation" cellpadding=3D"0" cells=
+pacing=3D"0" style=3D"font-size:0px;width:100%;background:#ffffff;color:#33=
+3333" align=3D"center" border=3D"0"><tbody><tr><td style=3D"text-align:cent=
+er;vertical-align:top;border:0px solid #e9e9e9;direction:ltr;font-size:0px;=
+padding:0px"><div style=3D"display:block;margin:0"><!--[if mso | IE]>
+      <table role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0">
+        <tr>
+          <td style=3D"width:600px;">
+      <![endif]--><div style=3D"margin:0px auto;max-width:600px;background:=
+transparent;color:#333333"><table role=3D"presentation" cellpadding=3D"0" c=
+ellspacing=3D"0" style=3D"font-size:0px;width:100%;background:transparent;c=
+olor:#333333" align=3D"center" border=3D"0"><tbody><tr><td style=3D"text-al=
+ign:center;vertical-align:middle;direction:ltr;font-size:0px;padding:0px"><=
+div style=3D"display:block;margin:0"><!--[if mso | IE]>
+      <table role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0">
+        <tr>
+          <td style=3D"width:600px;">
+      <![endif]--><div class=3D"mj-column mj-column-per-100 outlook-group-f=
+ix" style=3D"display:inline-block;direction:ltr;font-size:13px;text-align:l=
+eft;width:100%"><div class=3D"mj-column-padding mj-column-padding--top-0 mj=
+-column-padding--bottom-0 mj-column-padding--left-0 mj-column-padding--righ=
+t-0"><div><table role=3D"presentation" style=3D"color:inherit;table-layout:=
+fixed;max-width:100%;width:100%" cellpadding=3D"0" border=3D"0"><tbody><tr =
+class=3D"fd-spacer"><td style=3D"word-wrap:break-word;font-size:0px;padding=
+:0px"><table role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" style=3D"width:100%"><tbody><tr><td height=3D"40" style=3D"vertica=
+l-align:top"><div style=3D"display:block;font-size:1px;height:40px;line-hei=
+ght:40px;white-space:nowrap">=C2=A0</div></td></tr></tbody></table></td></t=
+r></tbody></table></div></div></div><!--[if mso | IE]>
+      </td></tr></table>
+      <![endif]--></div></td></tr></tbody></table></div><!--[if mso | IE]>
+        </td>
+      </tr>
+      <tr>
+        <td style=3D"width:600px;">
+      <![endif]--><div style=3D"margin:0px auto;max-width:600px;background:=
+transparent;color:#333333"><table role=3D"presentation" cellpadding=3D"0" c=
+ellspacing=3D"0" style=3D"font-size:0px;width:100%;background:transparent;c=
+olor:#333333" align=3D"center" border=3D"0"><tbody><tr><td style=3D"text-al=
+ign:center;vertical-align:middle;direction:ltr;font-size:0px;padding:0px"><=
+div style=3D"display:block;margin:0"><!--[if mso | IE]>
+      <table role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0">
+        <tr>
+          <td style=3D"width:600px;">
+      <![endif]--><div class=3D"mj-column mj-column-per-100 outlook-group-f=
+ix" style=3D"display:inline-block;direction:ltr;font-size:13px;text-align:l=
+eft;width:100%"><div class=3D"mj-column-padding mj-column-padding--top-0 mj=
+-column-padding--bottom-0 mj-column-padding--left-0 mj-column-padding--righ=
+t-0"><div><table role=3D"presentation" style=3D"color:inherit;table-layout:=
+fixed;max-width:100%;width:100%" cellpadding=3D"0" border=3D"0"><tbody><tr =
+class=3D"fd-spacer"><td style=3D"word-wrap:break-word;font-size:0px;padding=
+:0px"><table role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" style=3D"width:100%"><tbody><tr><td height=3D"20" style=3D"vertica=
+l-align:top"><div style=3D"display:block;font-size:1px;height:20px;line-hei=
+ght:20px;white-space:nowrap">=C2=A0</div></td></tr></tbody></table></td></t=
+r></tbody></table></div></div></div><!--[if mso | IE]>
+      </td></tr></table>
+      <![endif]--></div></td></tr></tbody></table></div><!--[if mso | IE]>
+        </td>
+      </tr>
+      <tr>
+        <td style=3D"width:600px;" class=3D"module-outlook fd-text-outlook"=
+>
+      <![endif]--><div style=3D"margin:0px auto;max-width:600px;overflow:hi=
+dden;background:transparent;color:#333333" class=3D"fd-text"><table role=3D=
+"presentation" cellpadding=3D"0" cellspacing=3D"0" style=3D"font-size:0px;w=
+idth:100%;background:transparent;color:#333333" align=3D"center" border=3D"=
+0"><tbody><tr><td style=3D"text-align:center;vertical-align:top;direction:l=
+tr;font-size:0px;padding:0px"><div style=3D"display:block;margin:0"><!--[if=
+ mso | IE]>
+      <table role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0">
+        <tr>
+          <td style=3D"width:600px;">
+      <![endif]--><div class=3D"mj-column mj-column-per-100 outlook-group-f=
+ix" style=3D"vertical-align:top;display:inline-block;direction:ltr;font-siz=
+e:13px;text-align:left;width:100%"><div class=3D"mj-column-padding mj-colum=
+n-padding--top-0 mj-column-padding--bottom-0 mj-column-padding--left-0 mj-c=
+olumn-padding--right-0"><div style=3D"overflow:hidden"><table role=3D"prese=
+ntation" style=3D"color:inherit;vertical-align:top;table-layout:fixed;max-w=
+idth:100%;width:100%" cellpadding=3D"0" border=3D"0"><tbody><tr><td style=
+=3D"word-wrap:break-word;font-size:0px;padding:10px 40px 10px 40px" align=
+=3D"left"><div style=3D"cursor:auto;color:#333333;font-family:Calibri, sans=
+-serif;font-size:14px;font-weight:400;line-height:1.5999999999999999;letter=
+-spacing:0px;text-align:left;text-transform:none"><div data-paragraph=3D"tr=
+ue">=C2=A0</div><div data-paragraph=3D"true">=C2=A0Hey Chioma!</div><div da=
+ta-paragraph=3D"true">=C2=A0</div><div data-paragraph=3D"true">I didn&#39;t=
+ want to leave you hanging over Black Friday/Cyber Monday so for a <span st=
+yle=3D"color:#a81803;"><strong>limited time only</strong> </span>I created =
+a special offer for the journals!</div><div data-paragraph=3D"true">=C2=A0<=
+/div><div data-paragraph=3D"true"><a href=3D"https://ql2rbv.fi81.fdske.com/=
+e/c/01je4asdnshbmpx778zjjdq85z/01je4asdnshbmpx778zn9016kw" data-custom=3D"l=
+ink"><strong>Get the journals for a steep discount here!</strong></a></div>=
+<div data-paragraph=3D"true">=C2=A0</div><div data-paragraph=3D"true">Don&#=
+39;t miss out on this opportunity to save!</div><div data-paragraph=3D"true=
+">=C2=A0</div><div data-paragraph=3D"true">I&#39;ll be back from my sabbati=
+cal soon. =F0=9F=AB=B6=F0=9F=8F=BD</div><div data-paragraph=3D"true">=C2=A0=
+</div><div data-paragraph=3D"true">Sensi</div><div data-paragraph=3D"true">=
+=C2=A0</div></div></td></tr></tbody></table></div></div></div><!--[if mso |=
+ IE]>
+      </td></tr></table>
+      <![endif]--></div></td></tr></tbody></table></div><!--[if mso | IE]>
+        </td>
+      </tr>
+      <tr>
+        <td style=3D"width:600px;">
+      <![endif]--><div style=3D"margin:0px auto;max-width:600px;background:=
+transparent;color:#333333"><table role=3D"presentation" cellpadding=3D"0" c=
+ellspacing=3D"0" style=3D"font-size:0px;width:100%;background:transparent;c=
+olor:#333333" align=3D"center" border=3D"0"><tbody><tr><td style=3D"text-al=
+ign:center;vertical-align:middle;direction:ltr;font-size:0px;padding:0px"><=
+div style=3D"display:block;margin:0"><!--[if mso | IE]>
+      <table role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0">
+        <tr>
+          <td style=3D"width:600px;">
+      <![endif]--><div class=3D"mj-column mj-column-per-100 outlook-group-f=
+ix" style=3D"display:inline-block;direction:ltr;font-size:13px;text-align:l=
+eft;width:100%"><div class=3D"mj-column-padding mj-column-padding--top-0 mj=
+-column-padding--bottom-0 mj-column-padding--left-0 mj-column-padding--righ=
+t-0"><div><table role=3D"presentation" style=3D"color:inherit;table-layout:=
+fixed;max-width:100%;width:100%" cellpadding=3D"0" border=3D"0"><tbody><tr =
+class=3D"fd-spacer"><td style=3D"word-wrap:break-word;font-size:0px;padding=
+:0px"><table role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" style=3D"width:100%"><tbody><tr><td height=3D"20" style=3D"vertica=
+l-align:top"><div style=3D"display:block;font-size:1px;height:20px;line-hei=
+ght:20px;white-space:nowrap">=C2=A0</div></td></tr></tbody></table></td></t=
+r></tbody></table></div></div></div><!--[if mso | IE]>
+      </td></tr></table>
+      <![endif]--></div></td></tr></tbody></table></div><!--[if mso | IE]>
+        </td>
+      </tr>
+      <tr>
+        <td style=3D"width:600px;" class=3D"module-outlook fd-address-outlo=
+ok">
+      <![endif]--><div style=3D"margin:0px auto;max-width:600px;background:=
+transparent;color:#333333" class=3D"fd-address"><table role=3D"presentation=
+" cellpadding=3D"0" cellspacing=3D"0" style=3D"font-size:0px;width:100%;bac=
+kground:transparent;color:#333333" align=3D"center" border=3D"0"><tbody><tr=
+><td style=3D"text-align:center;vertical-align:middle;direction:ltr;font-si=
+ze:0px;padding:10px 10px 10px 10px"><div style=3D"display:block;margin:0"><=
+!--[if mso | IE]>
+      <table role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0">
+        <tr>
+          <td style=3D"width:600px;">
+      <![endif]--><div class=3D"mj-column mj-column-per-100 outlook-group-f=
+ix" style=3D"display:inline-block;direction:ltr;font-size:13px;text-align:l=
+eft;width:100%"><div class=3D"mj-column-padding mj-column-padding--top-0 mj=
+-column-padding--bottom-0 mj-column-padding--left-0 mj-column-padding--righ=
+t-0"><div><table role=3D"presentation" style=3D"color:inherit;table-layout:=
+fixed;max-width:100%;width:100%" cellpadding=3D"0" border=3D"0"><tbody><tr>=
+<td style=3D"word-wrap:break-word;font-size:0px"><div><table role=3D"presen=
+tation" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"table-lay=
+out:fixed;width:100%"><tbody><tr><td style=3D"word-wrap:break-word;font-siz=
+e:0px;padding:0px" align=3D"center"><div style=3D"cursor:auto;color:#797979=
+;font-family:Calibri, sans-serif;font-size:12px;font-weight:400;line-height=
+:1.5999999999999999;letter-spacing:0px;text-align:center;text-transform:non=
+e">5456 Peachtree Blvd #199<br/>Atlanta, GA 30341, United States</div></td>=
+</tr></tbody></table></div></td></tr></tbody></table></div></div></div><!--=
+[if mso | IE]>
+      </td></tr></table>
+      <![endif]--></div></td></tr></tbody></table></div><!--[if mso | IE]>
+        </td>
+      </tr>
+      <tr>
+        <td style=3D"width:600px;" class=3D"module-outlook fd-footer-outloo=
+k">
+      <![endif]--><div style=3D"margin:0px auto;max-width:600px;background:=
+transparent;color:#333333" class=3D"fd-footer"><table role=3D"presentation"=
+ cellpadding=3D"0" cellspacing=3D"0" style=3D"font-size:0px;width:100%;back=
+ground:transparent;color:#333333" align=3D"center" border=3D"0"><tbody><tr>=
+<td style=3D"text-align:center;vertical-align:middle;direction:ltr;font-siz=
+e:0px;padding:10px 10px 10px 10px"><div style=3D"display:block;margin:0"><!=
+--[if mso | IE]>
+      <table role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0">
+        <tr>
+          <td style=3D"width:600px;">
+      <![endif]--><div class=3D"mj-column mj-column-per-100 outlook-group-f=
+ix" style=3D"display:inline-block;direction:ltr;font-size:13px;text-align:l=
+eft;width:100%"><div class=3D"mj-column-padding mj-column-padding--top-0 mj=
+-column-padding--bottom-0 mj-column-padding--left-0 mj-column-padding--righ=
+t-0"><div><table role=3D"presentation" style=3D"color:inherit;table-layout:=
+fixed;max-width:100%;width:100%" cellpadding=3D"0" border=3D"0"><tbody><tr>=
+<td style=3D"word-wrap:break-word;font-size:0px"><div><table role=3D"presen=
+tation" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"table-lay=
+out:fixed;width:100%"><tbody><tr class=3D"is-underlined"><td style=3D"word-=
+wrap:break-word;font-size:0px;padding:0px" align=3D"center"><div style=3D"c=
+ursor:auto;color:#797979;font-family:Helvetica, sans-serif;font-size:11px;f=
+ont-weight:400;line-height:1.8;letter-spacing:0px;text-align:center;text-tr=
+ansform:none"><p><a data-link=3D"unsubscribe" href=3D"https://form.flodesk.=
+com/preferences/RzhMaVFJNWpTR2RURmwyLkhRU2xTSjI2TXY4SlhBNldBVFpyTEcmZ1NKaVV=
+DYz02SiYuaVJLJmVJWnk4dWUmNXdYUWtSQjBhTkkzUEE4NFVGUS1wR1JZOExHNkxHaTgzeA/uns=
+ubscribe" clicktracking=3D"off" ses:no-track=3D"">Unsubscribe</a> or <a dat=
+a-link=3D"preferences" href=3D"https://form.flodesk.com/preferences/V2RYYlB=
+LNWpNeGNYRGs3MkJUUXBZVDZhU0JjVnRBbmt0VlBvTE8uY1NzZVJ5alctelBWOVVIN2hISThQd2=
+haWEZaWm1N" clicktracking=3D"off" ses:no-track=3D"">Manage Preferences</a><=
+/p></div></td></tr></tbody></table></div></td></tr></tbody></table></div></=
+div></div><!--[if mso | IE]>
+      </td></tr></table>
+      <![endif]--></div></td></tr></tbody></table></div><!--[if mso | IE]>
+          </td>
+        </tr>
+      </table>
+      <![endif]--></div></td></tr></tbody></table></div><!--[if mso | IE]>
+      </td></tr></table>
+      <![endif]--></div></div>
+
+<img alt=3D"" src=3D"https://ql2rbv.fi81.fdske.com/e/o/01je4asdnshbmpx778zj=
+jdq85z" style=3D"display:none!important; width:1px!important; height:1px!im=
+portant"/></body></html>
