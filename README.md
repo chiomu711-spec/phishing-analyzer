@@ -1,6 +1,6 @@
 # Phishing Email Analyzer
 
-A simple Python tool that parses .eml files and performs automated phishing analysis — header inspection, URL extraction, and risk scoring.
+A simple Python tool that parses .eml files and performs automated phishing analysis,header inspection, URL extraction, and risk scoring.
 
 ## What It Does
 
