@@ -102,4 +102,4 @@ This limitation is documented here for transparency: the check is functional (as
 
 ## Safety Note
 
-Never click links from suspicious emails directly. Use urlscan.io or similar sandboxed tools to inspect URLs safely. This tool extracts URLs as text only — it does not visit them.
+Never click links from suspicious emails directly. Use urlscan.io or similar sandboxed tools to inspect URLs safely. This tool extracts URLs as text only,it does not visit them.
